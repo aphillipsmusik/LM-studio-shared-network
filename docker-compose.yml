@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  lm-cloud-drive:
+    build: .
+    image: lm-studio-cloud-drive:latest
+    container_name: lm-cloud-drive
+    ports:
+      - "8443:8443"   # HTTPS WebDAV  (Windows mounts this)
+      - "8080:8080"   # HTTP redirect → HTTPS
+    volumes:
+      - lm_models:/data/storage        # All shared model files (persistent volume)
+      - lm_certs:/data/certs           # TLS certificates
+      - ./data/users.db:/data/users.db # User database (bind-mount → easy to back up)
+    environment:
+      PORT: "8443"
+      HTTP_PORT: "8080"
+      USE_HTTPS: "true"
+      REDIRECT_HTTP: "true"
+      SSL_CERT: /data/certs/cert.pem
+      SSL_KEY: /data/certs/key.pem
+      DB_PATH: /data/users.db
+      STORAGE_PATH: /data/storage
+      REALM: "LM Studio Cloud Drive"
+    restart: unless-stopped
+
+volumes:
+  lm_models:
+    driver: local
+  lm_certs:
+    driver: local
