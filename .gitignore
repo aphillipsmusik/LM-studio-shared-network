@@ -1,0 +1,23 @@
+# Runtime data
+data/
+storage/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment / secrets
+.env
+
+# TLS certificates (generated locally)
+*.pem
+*.key
+*.crt
+*.p12
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS artifacts
+.DS_Store
+Thumbs.db

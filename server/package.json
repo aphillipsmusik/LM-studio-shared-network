@@ -1,0 +1,22 @@
+{
+  "name": "lm-studio-cloud-drive",
+  "version": "1.0.0",
+  "description": "Self-hosted WebDAV cloud drive for sharing LM Studio models — mounts as a Windows network drive",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node setup.js",
+    "manage": "node manage-users.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^9.6.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "selfsigned": "^2.4.1",
+    "webdav-server": "^2.6.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
