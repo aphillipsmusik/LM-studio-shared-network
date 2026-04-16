@@ -18,6 +18,11 @@ storage/
 node_modules/
 npm-debug.log*
 
+# .NET build output
+client-app/bin/
+client-app/obj/
+dist/
+
 # OS artifacts
 .DS_Store
 Thumbs.db
